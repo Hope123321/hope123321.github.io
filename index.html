@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小朋友遊戲樂園</title>
+  <meta name="description" content="給小朋友的學習小遊戲，點一個就能開始玩。">
+  <meta name="theme-color" content="#b3e0ff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>今天想玩什麼？</h1>
+  </header>
+  <main>
+    <ul id="games" class="games"></ul>
+    <noscript>請開啟瀏覽器的 JavaScript，才能看到遊戲列表。</noscript>
+  </main>
+
+  <script src="games.js"></script>
+  <script>
+    const list = document.getElementById("games");
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    for (const game of GAMES) {
+      const item = document.createElement("li");
+      const link = el("a", "game");
+      link.href = game.url;
+      link.style.setProperty("--cover", game.color);
+
+      const cover = el("span", "cover");
+      cover.setAttribute("aria-hidden", "true");
+      for (const text of game.blocks) cover.append(el("span", "block", text));
+
+      const label = el("span", "label");
+      label.append(el("span", "title", game.title), el("span", "desc", game.desc));
+
+      link.append(cover, label);
+      item.append(link);
+      list.append(item);
+    }
+  </script>
+</body>
+</html>
