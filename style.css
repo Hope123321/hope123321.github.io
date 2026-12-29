@@ -122,7 +122,7 @@ noscript { display: block; text-align: center; }
 .desc { font-size: 1rem; color: var(--ink-soft); }
 
 /* 手機：一列兩張 */
-@media (max-width: 540px) {
+@media (max-width: 600px) {
   main { padding-inline: 14px; }
   .games { gap: 18px 14px; }
   .games li { flex-basis: calc(50% - 7px); }
